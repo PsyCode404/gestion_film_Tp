@@ -1,0 +1,76 @@
+<div class="container-custom mt-4 fade-in">
+  <div class="row">
+    <div class="col-12">
+      <div class="d-flex justify-content-between align-items-center mb-5">
+        <div class="section-header">
+          <h2 class="mb-1">Liste des Films</h2>
+          <p class="text-muted mb-0">Gérez votre collection de films</p>
+        </div>
+        <a routerLink="/add-Films" class="btn btn-primary">
+          Ajouter un Film
+        </a>
+      </div>
+
+      <div *ngIf="loading" class="text-center">
+        <div class="spinner-border" role="status">
+          <span class="visually-hidden">Chargement...</span>
+        </div>
+      </div>
+
+      <div *ngIf="!loading && films.length === 0" class="alert alert-info">
+        <div class="display-4 mb-3">◻</div>
+        <h4>Aucun film trouvé</h4>
+        <p class="mb-3">Commencez par ajouter votre premier film à la collection</p>
+        <a routerLink="/add-Films" class="btn btn-primary">
+          Ajouter le premier film
+        </a>
+      </div>
+
+      <div *ngIf="!loading && films.length > 0" class="row">
+        <div class="col-md-6 col-xl-4 mb-4" *ngFor="let film of films; trackBy: trackByFilmId">
+          <div class="card h-100 film-card">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <h5 class="card-title mb-0">{{ film.titre }}</h5>
+                <span *ngIf="film.note" class="badge bg-success ms-2">
+                  {{ film.note }}/10
+                </span>
+              </div>
+              
+              <div class="film-details">
+                <div class="detail-item">
+                  <strong>Réalisateur:</strong> 
+                  <span>{{ film.realisateur }}</span>
+                </div>
+                <div class="detail-item">
+                  <strong>Année:</strong> 
+                  <span>{{ film.annee }}</span>
+                </div>
+                <div class="detail-item">
+                  <strong>Genre:</strong> 
+                  <span>{{ film.genre }}</span>
+                </div>
+                <div class="detail-item">
+                  <strong>Durée:</strong> 
+                  <span>{{ film.duree }} min</span>
+                </div>
+              </div>
+              
+              <p class="card-text text-muted">{{ film.description }}</p>
+            </div>
+            <div class="card-footer">
+              <div class="btn-group w-100" role="group">
+                <a [routerLink]="['/edit-film', film.id]" class="btn btn-outline-primary">
+                  Modifier
+                </a>
+                <button (click)="deleteFilm(film.id!)" class="btn btn-outline-danger">
+                  Supprimer
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

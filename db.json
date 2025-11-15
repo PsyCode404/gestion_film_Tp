@@ -1,0 +1,44 @@
+{
+  "films": [
+    {
+      "titre": "The Shawshank Redemption",
+      "realisateur": "Frank Darabont",
+      "annee": 1994,
+      "genre": "Drame",
+      "duree": 143,
+      "description": "Un banquier condamné à vie pour le meurtre de sa femme et de son amant se lie d'amitié avec un codétenu et trouve la rédemption grâce à des actes de décence commune.",
+      "note": 9.3,
+      "id": 1
+    },
+    {
+      "id": 3,
+      "titre": "Pulp Fiction",
+      "realisateur": "Quentin Tarantino",
+      "annee": 1994,
+      "genre": "Crime",
+      "duree": 154,
+      "description": "Les vies de deux tueurs à gages de la mafia, d'un boxeur, de la femme d'un gangster et d'une paire de bandits de restaurant s'entremêlent dans quatre histoires de violence et de rédemption.",
+      "note": 8.9
+    },
+    {
+      "titre": "Star Wars  : The Empire Strikes Back",
+      "realisateur": "George Lucas ",
+      "annee": 1979,
+      "genre": "Science-fiction",
+      "duree": 122,
+      "description": "The Empire Strikes Back follows the Rebels after their defeat on Hoth, as Luke trains with Yoda while Vader hunts them down. Darker, intense, and iconic, it delivers one of the biggest twists in movie history.",
+      "note": 10,
+      "id": 4
+    },
+    {
+      "titre": "sghouqsgho",
+      "realisateur": "sdskjdbqskj",
+      "annee": 1999,
+      "genre": "Aventure",
+      "duree": 122,
+      "description": "azsghiudgs",
+      "note": 10,
+      "id": 5
+    }
+  ]
+}

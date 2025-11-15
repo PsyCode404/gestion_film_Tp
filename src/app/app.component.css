@@ -1,0 +1,9 @@
+/* App component specific styles */
+.navbar-brand {
+  font-weight: bold;
+  color: #007bff !important;
+}
+
+.container-custom {
+  margin-top: 20px;
+}

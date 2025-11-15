@@ -1,0 +1,140 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="mb-0">Ajouter un Nouveau Film</h3>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="filmForm" (ngSubmit)="onSubmit()">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="titre" class="form-label">Titre *</label>
+                <input 
+                  type="text" 
+                  class="form-control" 
+                  id="titre" 
+                  formControlName="titre"
+                  [class.is-invalid]="filmForm.get('titre')?.invalid && filmForm.get('titre')?.touched">
+                <div class="invalid-feedback" *ngIf="filmForm.get('titre')?.invalid && filmForm.get('titre')?.touched">
+                  <div *ngIf="filmForm.get('titre')?.errors?.['required']">Le titre est requis</div>
+                  <div *ngIf="filmForm.get('titre')?.errors?.['minlength']">Le titre doit contenir au moins 2 caractères</div>
+                </div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="realisateur" class="form-label">Réalisateur *</label>
+                <input 
+                  type="text" 
+                  class="form-control" 
+                  id="realisateur" 
+                  formControlName="realisateur"
+                  [class.is-invalid]="filmForm.get('realisateur')?.invalid && filmForm.get('realisateur')?.touched">
+                <div class="invalid-feedback" *ngIf="filmForm.get('realisateur')?.invalid && filmForm.get('realisateur')?.touched">
+                  <div *ngIf="filmForm.get('realisateur')?.errors?.['required']">Le réalisateur est requis</div>
+                  <div *ngIf="filmForm.get('realisateur')?.errors?.['minlength']">Le nom doit contenir au moins 2 caractères</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-4 mb-3">
+                <label for="annee" class="form-label">Année *</label>
+                <input 
+                  type="number" 
+                  class="form-control" 
+                  id="annee" 
+                  formControlName="annee"
+                  [class.is-invalid]="filmForm.get('annee')?.invalid && filmForm.get('annee')?.touched">
+                <div class="invalid-feedback" *ngIf="filmForm.get('annee')?.invalid && filmForm.get('annee')?.touched">
+                  <div *ngIf="filmForm.get('annee')?.errors?.['required']">L'année est requise</div>
+                  <div *ngIf="filmForm.get('annee')?.errors?.['min']">L'année doit être supérieure à 1900</div>
+                  <div *ngIf="filmForm.get('annee')?.errors?.['max']">L'année ne peut pas être dans le futur</div>
+                </div>
+              </div>
+
+              <div class="col-md-4 mb-3">
+                <label for="genre" class="form-label">Genre *</label>
+                <select 
+                  class="form-select" 
+                  id="genre" 
+                  formControlName="genre"
+                  [class.is-invalid]="filmForm.get('genre')?.invalid && filmForm.get('genre')?.touched">
+                  <option value="">Sélectionner un genre</option>
+                  <option value="Action">Action</option>
+                  <option value="Aventure">Aventure</option>
+                  <option value="Comédie">Comédie</option>
+                  <option value="Crime">Crime</option>
+                  <option value="Drame">Drame</option>
+                  <option value="Fantastique">Fantastique</option>
+                  <option value="Horreur">Horreur</option>
+                  <option value="Romance">Romance</option>
+                  <option value="Science-fiction">Science-fiction</option>
+                  <option value="Thriller">Thriller</option>
+                </select>
+                <div class="invalid-feedback" *ngIf="filmForm.get('genre')?.invalid && filmForm.get('genre')?.touched">
+                  Le genre est requis
+                </div>
+              </div>
+
+              <div class="col-md-4 mb-3">
+                <label for="duree" class="form-label">Durée (minutes) *</label>
+                <input 
+                  type="number" 
+                  class="form-control" 
+                  id="duree" 
+                  formControlName="duree"
+                  [class.is-invalid]="filmForm.get('duree')?.invalid && filmForm.get('duree')?.touched">
+                <div class="invalid-feedback" *ngIf="filmForm.get('duree')?.invalid && filmForm.get('duree')?.touched">
+                  <div *ngIf="filmForm.get('duree')?.errors?.['required']">La durée est requise</div>
+                  <div *ngIf="filmForm.get('duree')?.errors?.['min']">La durée doit être positive</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="note" class="form-label">Note (0-10)</label>
+              <input 
+                type="number" 
+                class="form-control" 
+                id="note" 
+                formControlName="note"
+                step="0.1"
+                min="0"
+                max="10"
+                [class.is-invalid]="filmForm.get('note')?.invalid && filmForm.get('note')?.touched">
+              <div class="invalid-feedback" *ngIf="filmForm.get('note')?.invalid && filmForm.get('note')?.touched">
+                <div *ngIf="filmForm.get('note')?.errors?.['min']">La note doit être entre 0 et 10</div>
+                <div *ngIf="filmForm.get('note')?.errors?.['max']">La note doit être entre 0 et 10</div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="description" class="form-label">Description *</label>
+              <textarea 
+                class="form-control" 
+                id="description" 
+                rows="4" 
+                formControlName="description"
+                [class.is-invalid]="filmForm.get('description')?.invalid && filmForm.get('description')?.touched"></textarea>
+              <div class="invalid-feedback" *ngIf="filmForm.get('description')?.invalid && filmForm.get('description')?.touched">
+                <div *ngIf="filmForm.get('description')?.errors?.['required']">La description est requise</div>
+                <div *ngIf="filmForm.get('description')?.errors?.['minlength']">La description doit contenir au moins 10 caractères</div>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between">
+              <button type="button" class="btn btn-secondary" (click)="onCancel()" [disabled]="loading">
+                Annuler
+              </button>
+              <button type="submit" class="btn btn-primary" [disabled]="loading">
+                <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+                {{ loading ? 'Ajout en cours...' : 'Ajouter le Film' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

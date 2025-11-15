@@ -1,0 +1,20 @@
+<nav class="navbar">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/films" style="color: #000000 !important;">Gestion des Films</a>
+    
+    <div class="navbar-nav-container">
+      <div class="navbar-nav-left">
+        <a class="nav-link" routerLink="/films" routerLinkActive="active">Films</a>
+        <a class="nav-link" routerLink="/add-Films">Ajouter</a>
+      </div>
+      
+      <div class="navbar-nav-right">
+        <span class="nav-user">{{ username }}</span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="container-custom">
+  <router-outlet></router-outlet>
+</div>
