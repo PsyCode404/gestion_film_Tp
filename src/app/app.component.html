@@ -5,11 +5,13 @@
     <div class="navbar-nav-container">
       <div class="navbar-nav-left">
         <a class="nav-link" routerLink="/films" routerLinkActive="active">Films</a>
-        <a class="nav-link" routerLink="/add-Films">Ajouter</a>
+        <a *ngIf="authService.isAdmin()" class="nav-link" routerLink="/add-Films">Ajouter</a>
       </div>
       
       <div class="navbar-nav-right">
-        <span class="nav-user">{{ username }}</span>
+        <a class="nav-link" style="margin-right: 20px;">{{authService.loggedUser}}</a>
+        <a *ngIf="!authService.isloggedIn" class="nav-link" routerLink="/login">login</a>
+        <a *ngIf="authService.isloggedIn" class="nav-link" (click)="onLogout()" style="cursor: pointer;">logout</a>
       </div>
     </div>
   </div>

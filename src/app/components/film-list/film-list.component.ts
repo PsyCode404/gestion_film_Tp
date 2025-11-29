@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Film } from '../../models/film.model';
 import { FilmService } from '../../services/film.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-film-list',
@@ -15,7 +16,7 @@ export class FilmListComponent implements OnInit {
   films: Film[] = [];
   loading = true;
 
-  constructor(private filmService: FilmService) { }
+  constructor(private filmService: FilmService, public authService: AuthService) { }
 
   ngOnInit(): void {
     this.loadFilms();
